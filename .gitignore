@@ -1,0 +1,7 @@
+# simulation outputs that the scripts regenerate
+*.txt
+*.smv
+slprj/
+*.slxc
+*.autosave
+__pycache__/
