@@ -133,7 +133,48 @@ con(minusPort.VT_s, L('Lm', 1));
 
 set_param(mdl, 'Solver', 'ode23t', 'StopTime', 'Tstop', 'MaxStep', '20e-9', ...
     'RelTol', '1e-4', 'SimscapeLogType', 'none');
+apply_layout(mdl);   % clean layout like Fig. 1 of the assignment, before the first save
 save_system(mdl, fullfile(folder, [mdl '.slx']));
+end
+
+function apply_layout(mdl)
+%APPLY_LAYOUT Place the blocks like Fig. 1 (same table as layout_models.m) and re-route the lines.
+sscLayout = {
+    'PWM',    [ 20  40  60  70], 'right'
+    'S2PS',   [ 95  45 115  65], 'right'
+    'VT_s',   [215  -40 255  -5], 'right'
+    'T',      [200  60 250 100], 'right'
+    'Vg',     [ 80 160 120 200], 'down'
+    'Solver', [ 10 250  60 280], 'right'
+    'GND',    [ 85 330 115 355], 'right'
+    'Lm',     [320 150 350 200], 'down'
+    'ILm_s',  [320 230 350 270], 'down'
+    'TRs',    [400 120 460 200], 'right'
+    'TRm',    [400 330 460 410], 'right'
+    'DM',     [300 460 340 490], 'left'
+    'DT',     [540 105 580 135], 'right'
+    'D',      [640 160 670 210], 'up'
+    'Lo',     [700 105 750 135], 'right'
+    'IL_s',   [790 105 830 135], 'right'
+    'Co',     [880 160 910 210], 'down'
+    'Ro',     [960 160 990 210], 'down'
+    'Vo_s',   [1040 160 1080 210], 'down'
+    'GND2',   [960 290 990 315], 'right'
+    'PS_vT',  [150 580 170 600], 'right'
+    'TW_vT',  [190 575 250 605], 'right'
+    'PS_iLm', [330 580 350 600], 'right'
+    'TW_iLm', [370 575 430 605], 'right'
+    'PS_iL',  [790 580 810 600], 'right'
+    'TW_iL',  [830 575 890 605], 'right'
+    'PS_vo',  [1040 580 1060 600], 'right'
+    'TW_vo',  [1080 575 1140 605], 'right'
+    };
+for k = 1:size(sscLayout, 1)
+    b = [mdl '/' sscLayout{k, 1}];
+    set_param(b, 'Orientation', sscLayout{k, 3});
+    set_param(b, 'Position', sscLayout{k, 2});
+end
+Simulink.BlockDiagram.routeLine(find_system(mdl, 'FindAll', 'on', 'Type', 'line'));
 end
 
 function [psPort, others] = find_ps_port(mdl, ports, target)

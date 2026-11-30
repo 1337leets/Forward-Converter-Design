@@ -7,7 +7,7 @@ here = fileparts(mfilename('fullpath'));
 cd(here);
 
 % name, [left top right bottom], orientation
-simscape = {
+sscLayout = {
     'PWM',    [ 20  40  60  70], 'right'
     'S2PS',   [ 95  45 115  65], 'right'
     'VT_s',   [215  -40 255  -5], 'right'
@@ -67,7 +67,7 @@ sps = {
     'TW_vo',    [1060 560 1120 590], 'right'
     };
 
-place('forward_converter', simscape);
+place('forward_converter', sscLayout);
 place('forward_sps', sps);
 
 function place(mdl, P)
